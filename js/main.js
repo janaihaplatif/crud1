@@ -88,6 +88,7 @@ let Create_new_product_object = () => {
         discount: cost_inputs[3].value,
         net_cost: cost_inputs[4].value,
         net_profit: cost_inputs[5].value,
+        net_profit_color: cost_inputs[5].style.color, // <<< اللون محفوظ هنا
         image: product_image.value,
         count: product_count.value,
     };
@@ -189,7 +190,7 @@ let show_modal_data = (index) => {
     overlay.classList.remove("none");
 
     let profitValue = all_products[index].net_profit;
-    let profitColor = cost_inputs[5].style.color;
+   let profitColor = all_products[index].net_profit_color; // <<< اللون من اللوكال
 
     overlay.innerHTML = `
        <div class="modal" tabindex="-1">
@@ -283,7 +284,7 @@ let update_product = (index) => {
     cost_inputs[4].value = all_products[index].net_cost;
     cost_inputs[5].value = all_products[index].net_profit;
     product_image.value = all_products[index].image;
-
+ cost_inputs[5].style.color = all_products[index].net_profit_color;    // رجع اللون المحفوظ
     add_product_btn.innerHTML = "Update Your Product";
     add_product_btn.classList.replace("btn-classic", "btn-sea");
     reset_inputs_btn.classList.replace("btn-sea", "btn-cand");
@@ -384,4 +385,5 @@ let validation_form = () => {
         }
     });
     return isFormValid;
+
 };
